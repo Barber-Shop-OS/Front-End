@@ -15,6 +15,7 @@ Ao mudar a CSP em `build/securityHeaders.ts`, replique no `vercel.json`.
 |---|---|---|
 | `VITE_API_BASE_URL` | sim | origem da API, ex. `https://barberos-api.up.railway.app` |
 | `VITE_IMAGES_ORIGIN` | não | bucket de imagens quando não é `https:` |
+| `VITE_UPLOADS_ORIGIN` | não | endpoint S3 dos envios quando não é o Cloudflare R2 |
 | `VITE_GA_MEASUREMENT_ID` | não | GA4 (carrega só após consentimento) |
 
 ## Vercel
@@ -32,5 +33,8 @@ VITE_API_BASE_URL=https://SUA-API npm run build
 ```bash
 npm run deploy
 ```
+
+No bucket R2, libere em CORS a origem do front com o método `PUT` e o cabeçalho `Content-Type` (senão o envio de
+imagens falha no navegador).
 
 Depois do deploy, coloque a URL do front em `CORS_ORIGINS` e `APP_URL` na API.

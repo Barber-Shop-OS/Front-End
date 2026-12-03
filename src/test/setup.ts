@@ -5,6 +5,12 @@ import { cleanup } from '@testing-library/react';
 
 import { server } from './render';
 
+// Node ≥ 25 expõe um `localStorage` global indefinido que encobre o do jsdom: devolve o do jsdom.
+const dom = (globalThis as { jsdom?: { window: Window } }).jsdom;
+for (const name of ['localStorage', 'sessionStorage'] as const) {
+  if (dom && !globalThis[name]) Object.defineProperty(globalThis, name, { configurable: true, value: dom.window[name] });
+}
+
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => {
   cleanup();

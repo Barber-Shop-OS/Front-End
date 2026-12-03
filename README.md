@@ -45,6 +45,8 @@ npm run preview
 npm run typecheck
 npm run lint
 npm run deploy
+npm run test:e2e:up   # homologação local em docker (API, banco, e-mail, storage, cobrança simulada)
+npm run test:e2e      # Playwright contra ela
 ```
 
 ## Ambiente

@@ -11,6 +11,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    include: ['{src,build}/**/*.test.{ts,tsx}'],
     env: { VITE_API_BASE_URL: 'http://api.test' },
   },
 });

@@ -14,3 +14,7 @@ vite.config.d.ts
 .env
 .env.*
 !.env.example
+
+# E2E (Playwright)
+test-results
+playwright-report
